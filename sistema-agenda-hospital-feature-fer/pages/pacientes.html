@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - Imagenología</title>
+
+    <!-- CSS general -->
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <!-- CSS específico del módulo pacientes -->
+    <link rel="stylesheet" href="../css/pacientes.css">
+</head>
+<body class="pacientes-body">
+
+    <header class="modulo-header">
+        <div>
+            <h1>Gestión de Pacientes</h1>
+            <p>Registro y consulta de pacientes para el agendamiento de estudios</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="dashboard.html" class="btn-secundario">Volver al dashboard</a>
+            <button id="btnLogout" class="btn-salir">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="pacientes-container">
+
+        <section class="panel-card">
+            <h2>Buscar paciente</h2>
+            <p class="texto-ayuda">
+                Ingrese la identificación del paciente para consultar si ya existe en el sistema.
+            </p>
+
+            <div class="busqueda-grid">
+                <div class="form-group">
+                    <label for="buscarIdentificacion">Identificación</label>
+                    <input 
+                        type="text" 
+                        id="buscarIdentificacion" 
+                        placeholder="Ej. 0102030405"
+                    >
+                </div>
+
+                <div class="form-actions busqueda-actions">
+                    <button type="button" id="btnBuscarPaciente" class="btn-principal">
+                        Buscar paciente
+                    </button>
+                </div>
+            </div>
+
+            <p id="mensajeBusqueda" class="mensaje"></p>
+        </section>
+
+        <section class="panel-card">
+            <h2>Registrar / Editar paciente</h2>
+            <p class="texto-ayuda">
+                Complete los datos del paciente. Si el paciente ya existe, podrá actualizar su información.
+            </p>
+
+            <form id="formPaciente" class="form-grid">
+
+                <div class="form-group">
+                    <label for="tipoIdentificacion">Tipo de identificación</label>
+                    <select id="tipoIdentificacion" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="Cédula">Cédula</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                        <option value="RUC">RUC</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="identificacionPaciente">Identificación</label>
+                    <input 
+                        type="text" 
+                        id="identificacionPaciente" 
+                        placeholder="Ej. 0102030405" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="nombresPaciente">Nombres</label>
+                    <input 
+                        type="text" 
+                        id="nombresPaciente" 
+                        placeholder="Ej. Juan Carlos" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidosPaciente">Apellidos</label>
+                    <input 
+                        type="text" 
+                        id="apellidosPaciente" 
+                        placeholder="Ej. Pérez López" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="telefonoPaciente">Teléfono</label>
+                    <input 
+                        type="text" 
+                        id="telefonoPaciente" 
+                        placeholder="Ej. 0999999999"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input 
+                        type="date" 
+                        id="fechaNacimiento"
+                    >
+                </div>
+
+                <div class="form-group form-full">
+                    <label for="observacionesPaciente">Observaciones</label>
+                    <textarea 
+                        id="observacionesPaciente" 
+                        rows="3" 
+                        placeholder="Observaciones clínicas o administrativas relevantes"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions form-full">
+                    <button type="submit" id="btnGuardarPaciente" class="btn-principal">
+                        Guardar paciente
+                    </button>
+
+                    <button type="button" id="btnEliminarPaciente" class="btn-danger" style="display: none;">
+                        Eliminar paciente
+                    </button>
+
+                    <button type="button" id="btnLimpiarPaciente" class="btn-secundario">
+                        Limpiar formulario
+                    </button>
+                </div>
+
+                <p id="mensajePaciente" class="mensaje form-full"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="../js/pacientes.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital - Imagenología</title>
+
+    <!-- CSS general del sistema -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- CSS específico del login -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+
+    <div class="login-box">
+        <h2>Agenda de Imagenología</h2>
+        <p class="subtitulo">Ingreso al sistema hospitalario</p>
+
+        <form id="formLogin">
+            <input 
+                type="text" 
+                id="usuario" 
+                name="usuario" 
+                placeholder="Usuario" 
+                autocomplete="username"
+                required
+            >
+
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Contraseña" 
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Ingresar al Sistema</button>
+
+            <p id="mensajeLogin" class="mensaje"></p>
+        </form>
+    </div>
+
+    <!-- JS específico del login -->
+    <script src="js/login.js?v=8"></script>
+</body>
+</html>

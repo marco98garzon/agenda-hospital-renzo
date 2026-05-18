@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios y roles - Imagenología</title>
+
+    <link rel="stylesheet" href="../css/estilos.css?v=2">
+    <link rel="stylesheet" href="../css/usuarios.css?v=1">
+</head>
+<body class="usuarios-body">
+
+    <header class="modulo-header">
+        <div>
+            <h1>Usuarios y roles</h1>
+            <p>Administración de cuentas del sistema RIS / Imagenología</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="dashboard.html" class="btn-secundario">Volver al dashboard</a>
+            <button id="btnLogout" class="btn-salir">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="usuarios-container">
+
+        <section class="panel-card usuarios-form-card">
+            <h2 id="tituloFormulario">Nuevo usuario</h2>
+            <p class="texto-ayuda">
+                Registre los datos personales, usuario de acceso y rol correspondiente.
+            </p>
+
+            <form id="formUsuario">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cedulaUsuario">Cédula</label>
+                        <input type="text" id="cedulaUsuario" maxlength="10" placeholder="Ingrese 10 dígitos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usuarioSistema">Usuario</label>
+                        <input type="text" id="usuarioSistema" placeholder="Ejemplo: recepcion1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombresUsuario">Nombres</label>
+                        <input type="text" id="nombresUsuario" placeholder="Nombres completos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apellidosUsuario">Apellidos</label>
+                        <input type="text" id="apellidosUsuario" placeholder="Apellidos completos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="celularUsuario">Celular</label>
+                        <input type="text" id="celularUsuario" placeholder="Ejemplo: 0999999999">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correoUsuario">Correo</label>
+                        <input type="email" id="correoUsuario" placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contrasenaUsuario">Contraseña</label>
+                        <input type="password" id="contrasenaUsuario" placeholder="Mínimo 6 caracteres">
+                        <small id="ayudaPassword">Obligatoria al crear. Opcional al editar.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rolUsuario">Rol</label>
+                        <select id="rolUsuario" required>
+                            <option value="">Seleccione un rol</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Recepcion">Recepción</option>
+                            <option value="Caja">Caja</option>
+                            <option value="Imagenologia">Imagenología</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activoUsuario">Estado</label>
+                        <select id="activoUsuario">
+                            <option value="1">Activo</option>
+                            <option value="0">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-principal">Guardar usuario</button>
+                    <button type="button" id="btnLimpiarFormulario" class="btn-secundario">Limpiar</button>
+                </div>
+
+                <p id="mensajeUsuarios" class="mensaje"></p>
+
+            </form>
+        </section>
+
+        <section class="panel-card usuarios-lista-card">
+            <div class="usuarios-lista-header">
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p class="texto-ayuda">Listado de cuentas creadas en el sistema.</p>
+                </div>
+
+                <button type="button" id="btnRecargarUsuarios" class="btn-secundario">
+                    Recargar
+                </button>
+            </div>
+
+            <div class="tabla-responsive">
+                <table class="tabla-usuarios">
+                    <thead>
+                        <tr>
+                            <th>Cédula</th>
+                            <th>Nombre completo</th>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUsuarios">
+                        <tr>
+                            <td colspan="8">Cargando usuarios...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/usuarios.js?v=1"></script>
+</body>
+</html>

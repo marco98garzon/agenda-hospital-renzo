@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Imagenología</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-header">
+        <div class="dashboard-header-info">
+            <h1>Sistema de Agendamiento RIS / Imagenología</h1>
+            <p>Panel principal del sistema hospitalario</p>
+        </div>
+
+        <button id="btnLogout" class="btn-salir">Cerrar sesión</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="usuario-card">
+            <h2>Bienvenido/a</h2>
+
+            <div class="usuario-info">
+                <p>
+                    <strong>Nombre:</strong>
+                    <span id="nombreUsuario">Cargando...</span>
+                </p>
+
+                <p>
+                    <strong>Rol:</strong>
+                    <span id="rolUsuario">Cargando...</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="menu-card">
+            <h2>Menú principal</h2>
+            <p class="texto-ayuda">Las opciones se muestran según el rol del usuario.</p>
+
+            <div id="menuRol" class="menu-grid">
+                <p>Cargando menú...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/dashboard.js?v=11"></script>
+</body>
+</html>

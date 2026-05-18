@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamiento Rápido - Imagenología</title>
+
+    <link rel="stylesheet" href="../css/estilos.css?v=73">
+    <link rel="stylesheet" href="../css/agendamiento.css?v=74">
+</head>
+<body class="agendamiento-body">
+
+    <header class="modulo-header">
+        <div>
+            <h1>Agendamiento Rápido</h1>
+            <p>Registro ágil de citas de imagenología</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="dashboard.html" class="btn-secundario">Volver al dashboard</a>
+            <button id="btnLogout" class="btn-salir">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="agendamiento-rapido-container">
+
+        <section class="panel-card panel-formulario">
+            <h2>Nueva cita</h2>
+            <p class="texto-ayuda">
+                Complete datos básicos y continúe con estudios, horarios y observaciones desde el flujo rápido.
+            </p>
+
+            <form id="formAgendamientoRapido">
+
+                <div class="form-group">
+                    <label for="nombrePacienteRapido">Nombre completo del paciente</label>
+                    <input 
+                        type="text" 
+                        id="nombrePacienteRapido" 
+                        placeholder="Ejemplo: Juan Carlos Pérez Mora"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="identificacionPaciente">
+                        Identificación <span class="texto-opcional">(opcional)</span>
+                    </label>
+
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="identificacionPaciente" 
+                            placeholder="Cédula o pasaporte si lo conoce"
+                        >
+                        <button type="button" id="btnBuscarPaciente">Buscar</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefonoPacienteInput">
+                        Teléfono <span class="texto-opcional">(opcional)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="telefonoPacienteInput" 
+                        placeholder="Ejemplo: 0999999999"
+                    >
+                </div>
+
+                <div class="datos-paciente-card">
+                    <p><strong>Paciente:</strong> <span id="nombrePaciente">No seleccionado</span></p>
+                    <p><strong>Teléfono:</strong> <span id="telefonoPaciente">No registrado</span></p>
+                    <p id="mensajePacienteCita" class="mensaje"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaCita">Fecha para agendar</label>
+                    <input type="date" id="fechaCita" required>
+                    <p class="texto-ayuda">
+                        Esta fecha se usa únicamente para crear o reprogramar citas.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Estudios y horarios</label>
+
+                    <button type="button" id="btnAbrirModalEstudios" class="btn-principal btn-ancho-total">
+                        Agregar estudios y registrar
+                    </button>
+
+                    <div id="resumenEstudiosHorarios" class="resumen-estudios-horarios">
+                        <p class="texto-ayuda">No se han agregado estudios.</p>
+                    </div>
+                </div>
+
+                <textarea id="observacionesCita" style="display: none;"></textarea>
+
+                <input type="hidden" id="citaReprogramarId">
+
+                <div class="form-actions">
+                    <button type="submit" id="btnRegistrarCita" class="btn-principal" style="display: none;">
+                        Registrar cita
+                    </button>
+
+                    <button type="button" id="btnCancelarReprogramacion" class="btn-secundario" style="display: none;">
+                        Cancelar reprogramación
+                    </button>
+                </div>
+
+                <p id="mensajeAgendamiento" class="mensaje"></p>
+
+            </form>
+        </section>
+
+        <section class="panel-card panel-agenda">
+            <div class="agenda-header">
+                <div>
+                    <h2>Citas agendadas</h2>
+                    <p class="texto-ayuda">
+                        Consulte citas por fecha. Recepción puede visualizar fechas anteriores, pero no modificarlas.
+                    </p>
+                </div>
+
+                <div class="agenda-consulta-fecha">
+                    <label>Consulta de citas</label>
+
+                    <div 
+                        class="input-group" 
+                        style="display: grid; grid-template-columns: 180px 1fr auto auto; gap: 8px; align-items: center;"
+                    >
+                        <input 
+                            type="date" 
+                            id="fechaConsultaCitas"
+                            title="Fecha de consulta"
+                        >
+
+                        <input
+                            type="text"
+                            id="buscadorCitasFecha"
+                            placeholder="Buscar por cédula, nombre, apellido o teléfono..."
+                            autocomplete="off"
+                            title="Buscar dentro de la fecha seleccionada"
+                        >
+
+                        <button type="button" id="btnRecargarAgenda" class="btn-secundario">
+                            Recargar
+                        </button>
+
+                        <button type="button" id="btnVolverCitasHoy" class="btn-secundario">
+                            Hoy
+                        </button>
+                    </div>
+
+                    <p class="texto-ayuda" style="margin-top: 6px;">
+                        La búsqueda se aplica únicamente sobre la fecha seleccionada.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tabla-responsive">
+                <table class="tabla-citas">
+                    <thead>
+                        <tr>
+                            <th>Hora general</th>
+                            <th>Paciente</th>
+                            <th>Teléfono</th>
+                            <th>Estudios</th>
+                            <th>Áreas</th>
+                            <th>Observaciones</th>
+                            <th>Estado</th>
+                            <th>Semáforo</th>
+                            <th>WhatsApp</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCitas">
+                        <tr>
+                            <td colspan="10">Seleccione una fecha para consultar citas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="controlesPaginacionCitas" class="paginacion-citas"></div>
+        </section>
+
+    </main>
+
+    <div id="modalEstudiosRapido" class="modal-agenda oculto">
+        <div class="modal-agenda-contenido modal-flujo-rapido">
+
+            <div class="modal-agenda-header">
+                <div>
+                    <h3>Agregar estudios</h3>
+                    <p>Seleccione un estudio, asigne horario, registre observaciones y guarde la cita.</p>
+                </div>
+
+                <button type="button" id="btnCerrarModalEstudios" class="btn-cerrar-modal">×</button>
+            </div>
+
+            <div class="modal-flujo-body">
+
+                <section class="flujo-columna flujo-busqueda">
+                    <h4>Buscar estudio</h4>
+
+                    <div class="form-group combo-estudio-modal">
+                        <input
+                            type="text"
+                            id="buscadorEstudioModal"
+                            placeholder="Escriba estudio o área..."
+                            autocomplete="off"
+                        >
+
+                        <div id="comboListaEstudiosModal" class="combo-lista-modal"></div>
+                    </div>
+
+                    <div id="panelEstudioActual" class="panel-estudio-actual oculto">
+                        <h4 id="tituloEstudioActual">Estudio seleccionado</h4>
+                        <p id="detalleEstudioActual"></p>
+
+                        <div id="panelSugerencia" class="panel-sugerencia oculto">
+                            <p id="textoSugerencia"></p>
+
+                            <div class="acciones-sugerencia">
+                                <button type="button" id="btnAceptarSugerencia" class="btn-principal">
+                                    Usar sugerencia
+                                </button>
+
+                                <button type="button" id="btnCambiarSugerencia" class="btn-secundario">
+                                    Cambiar horario
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="panelSeleccionHorario" class="panel-seleccion-horario oculto">
+                            <div class="hora-rapida">
+                                <label for="horaRapidaInput">Hora rápida</label>
+                                <div class="input-group">
+                                    <input type="time" id="horaRapidaInput">
+                                    <button type="button" id="btnUsarHoraRapida">Usar</button>
+                                </div>
+                            </div>
+
+                            <div class="filtros-periodo">
+                                <button type="button" data-periodo="todos" class="activo">Todos</button>
+                                <button type="button" data-periodo="madrugada">Madrugada</button>
+                                <button type="button" data-periodo="manana">Mañana</button>
+                                <button type="button" data-periodo="tarde">Tarde</button>
+                                <button type="button" data-periodo="noche">Noche</button>
+                            </div>
+
+                            <div id="listaHorariosArea" class="lista-horarios-area">
+                                <p class="texto-ayuda">Seleccione un estudio para cargar horarios.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="flujo-columna flujo-resumen">
+                    <div class="programacion-header">
+                        <h4>Programación actual</h4>
+                        <span id="contadorEstudiosSeleccionados">0 estudios</span>
+                    </div>
+
+                    <div id="programacionActualModal" class="programacion-actual-modal">
+                        <p class="texto-ayuda">Todavía no hay estudios programados.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="observaciones-modal-rapido">
+                <label for="observacionesCitaModal">Observaciones de la cita</label>
+                <textarea 
+                    id="observacionesCitaModal"
+                    rows="3"
+                    placeholder="Indicaciones del médico, región específica, preparación u otra observación relevante."
+                ></textarea>
+            </div>
+
+            <div class="modal-agenda-footer">
+                <button type="button" id="btnLimpiarEstudiosModal" class="btn-secundario">
+                    Limpiar estudios
+                </button>
+
+                <button type="button" id="btnTerminarModalEstudios" class="btn-principal">
+                    Registrar cita
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modalEditarCita" class="modal-agenda oculto">
+        <div class="modal-agenda-contenido modal-editar-cita">
+
+            <div class="modal-agenda-header">
+                <div>
+                    <h3>Editar datos de la cita</h3>
+                    <p id="textoOrigenPaciente">Datos operativos de la cita.</p>
+                </div>
+
+                <button type="button" id="btnCerrarModalEditar" class="btn-cerrar-modal">
+                    ×
+                </button>
+            </div>
+
+            <div class="modal-editar-body">
+
+                <input type="hidden" id="editarCitaId">
+
+                <div class="form-group">
+                    <label for="editarNombrePaciente">Nombre del paciente</label>
+                    <input type="text" id="editarNombrePaciente">
+                    <p id="ayudaEditarNombre" class="texto-ayuda"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="editarTelefonoPaciente">Teléfono</label>
+                    <input type="text" id="editarTelefonoPaciente">
+                    <p id="ayudaEditarTelefono" class="texto-ayuda"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="editarObservacionesCita">Observaciones</label>
+                    <textarea id="editarObservacionesCita" rows="4"></textarea>
+                </div>
+
+                <p id="mensajeEditarCita" class="mensaje"></p>
+
+            </div>
+
+            <div class="modal-agenda-footer">
+                <button type="button" id="btnCancelarEditarCita" class="btn-secundario">
+                    Cancelar
+                </button>
+
+                <button type="button" id="btnGuardarEditarCita" class="btn-principal">
+                    Guardar cambios
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/agendamiento.js?v=82"></script>
+</body>
+</html>

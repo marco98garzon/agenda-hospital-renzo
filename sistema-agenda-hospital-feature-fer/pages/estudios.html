@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Estudios - Imagenología</title>
+
+    <!-- CSS general -->
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <!-- CSS específico del módulo -->
+    <link rel="stylesheet" href="../css/estudios.css">
+</head>
+<body class="estudios-body">
+
+    <header class="modulo-header">
+        <div>
+            <h1>Gestión de Estudios</h1>
+            <p>Administración del catálogo de estudios de imagenología</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="dashboard.html" class="btn-secundario">Volver al dashboard</a>
+            <button id="btnLogout" class="btn-salir">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="estudios-container">
+
+        <section class="panel-card">
+            <h2>Registrar / Editar estudio</h2>
+            <p class="texto-ayuda">
+                Complete los datos del estudio que estará disponible para el agendamiento.
+            </p>
+
+            <form id="formEstudio" class="form-grid">
+
+                <input type="hidden" id="estudioId">
+
+                <div class="form-group form-full">
+                    <label for="nombreEstudio">Nombre del estudio</label>
+                    <input 
+                        type="text" 
+                        id="nombreEstudio" 
+                        placeholder="Ej. Radiografía simple" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="areaEstudio">Área</label>
+                    <select id="areaEstudio" required>
+                        <option value="">Seleccione un área</option>
+                        <option value="Rayos X">Rayos X</option>
+                        <option value="TAC">TAC</option>
+                        <option value="Resonancia">Resonancia</option>
+                        <option value="Ecografia">Ecografía</option>
+                        <option value="Mamografia">Mamografía</option>
+                        <option value="Arco en C">Arco en C</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duracionBase">Duración base en minutos</label>
+                    <input 
+                        type="number" 
+                        id="duracionBase" 
+                        min="5" 
+                        step="5" 
+                        placeholder="Ej. 20" 
+                        required
+                    >
+                </div>
+
+                <div class="form-actions form-full">
+                    <button type="submit" class="btn-principal">
+                        Guardar estudio
+                    </button>
+
+                    <button type="button" id="btnLimpiar" class="btn-secundario">
+                        Limpiar formulario
+                    </button>
+                </div>
+
+                <p id="mensajeEstudio" class="mensaje form-full"></p>
+            </form>
+        </section>
+
+        <section class="panel-card">
+            <h2>Estudios registrados</h2>
+            <p class="texto-ayuda">
+                Aquí se mostrará el catálogo de estudios disponibles para el agendamiento.
+            </p>
+
+            <div class="tabla-responsive">
+                <table class="tabla-estudios">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Área</th>
+                            <th>Duración</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaEstudios">
+                        <tr>
+                            <td colspan="5">Todavía no se han cargado los estudios desde la base de datos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/estudios.js"></script>
+</body>
+</html>

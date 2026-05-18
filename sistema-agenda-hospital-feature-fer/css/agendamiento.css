@@ -1,0 +1,2383 @@
+.agendamiento-body {
+    min-height: 100vh;
+    background-color: #f4f7f6;
+}
+
+.modulo-header {
+    background-color: #003366;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modulo-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modulo-header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #dbe9f6;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.agendamiento-rapido-container {
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.panel-card h2 {
+    margin-top: 0;
+    color: #003366;
+}
+
+.texto-ayuda {
+    color: #666;
+    font-size: 14px;
+}
+
+.panel-formulario {
+    position: sticky;
+    top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.input-group button {
+    width: auto;
+    padding: 10px 14px;
+    border: none;
+    background-color: #0056b3;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.input-group button:hover {
+    background-color: #003f82;
+}
+
+.datos-paciente-card,
+.datos-estudio-card {
+    background-color: #f8fbff;
+    border: 1px solid #d9e6f2;
+    border-left: 5px solid #0056b3;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.datos-paciente-card p,
+.datos-estudio-card p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.leyenda-horarios {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.leyenda {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.leyenda.disponible {
+    background-color: #ffffff;
+    border: 1px solid #0056b3;
+}
+
+.leyenda.ocupado {
+    background-color: #d6d6d6;
+    border: 1px solid #999;
+}
+
+.leyenda.seleccionado {
+    background-color: #0056b3;
+    border: 1px solid #0056b3;
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.btn-horario {
+    padding: 10px;
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-horario:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-horario.seleccionado {
+    background-color: #0056b3;
+    color: white;
+}
+
+.btn-horario.ocupado {
+    border-color: #999;
+    background-color: #d6d6d6;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-principal {
+    width: auto;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0056b3;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-principal:hover {
+    background-color: #003f82;
+}
+
+.btn-secundario {
+    width: auto;
+    padding: 10px 18px;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    background-color: white;
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-secundario:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-salir {
+    width: auto;
+    padding: 10px 18px;
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-salir:hover {
+    background-color: #922b21;
+}
+
+.btn-tabla {
+    width: auto;
+    padding: 6px 10px;
+    border: 1px solid #0056b3;
+    border-radius: 5px;
+    background-color: white;
+    color: #0056b3;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-tabla:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-tabla-danger {
+    border-color: #c0392b;
+    color: #c0392b;
+}
+
+.btn-tabla-danger:hover {
+    background-color: #fdecea;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-whatsapp.disabled {
+    background-color: #b0b0b0;
+    pointer-events: none;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.tabla-citas {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabla-citas th,
+.tabla-citas td {
+    border: 1px solid #d9e6f2;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla-citas th {
+    background-color: #003366;
+    color: white;
+}
+
+.fila-cancelada {
+    background-color: #fdecea;
+    color: #922b21;
+}
+
+.estado-cancelado {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.estado-agendado {
+    color: #1e8449;
+    font-weight: bold;
+}
+
+.semaforo {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.semaforo.verde {
+    background-color: #2ecc71;
+}
+
+.semaforo.amarillo {
+    background-color: #f1c40f;
+    animation: parpadear 1s infinite;
+}
+
+.semaforo.rojo {
+    background-color: #e74c3c;
+}
+
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@media (max-width: 1000px) {
+    .agendamiento-rapido-container {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-formulario {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .modulo-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .agendamiento-rapido-container {
+        padding: 20px;
+    }
+
+    .horarios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .btn-principal,
+    .btn-secundario,
+    .btn-salir {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+.panel-card,
+.panel-formulario {
+    overflow: visible;
+}
+
+/* CORRECCIÓN DEFINITIVA DEL COMBO BUSCABLE DE ESTUDIOS */
+.combo-estudio {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.combo-estudio label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.combo-estudio input[type="text"] {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 6px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.combo-lista {
+    display: none;
+    position: static !important;
+    width: 100% !important;
+    max-height: 230px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    z-index: auto !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.combo-opcion {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f5;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.combo-opcion:hover {
+    background-color: #eaf3ff;
+}
+
+.combo-opcion strong {
+    display: block;
+    color: #003366;
+}
+
+.combo-opcion span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.combo-sin-resultados {
+    padding: 10px;
+    color: #666;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* =========================================================
+   AJUSTES PARA PACIENTE RÁPIDO, MULTIESTUDIO Y OBSERVACIONES
+   ========================================================= */
+
+.texto-opcional {
+    color: #777;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+.estudios-seleccionados {
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 48px;
+}
+
+.estudio-seleccionado-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 10px;
+    border-bottom: 1px solid #e6eef6;
+}
+
+.estudio-seleccionado-item:last-child {
+    border-bottom: none;
+}
+
+.estudio-seleccionado-info strong {
+    display: block;
+    color: #003366;
+    font-size: 14px;
+}
+
+.estudio-seleccionado-info span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.btn-quitar-estudio {
+    border: 1px solid #c0392b;
+    background-color: white;
+    color: #c0392b;
+    border-radius: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-quitar-estudio:hover {
+    background-color: #fdecea;
+}
+
+/* Corrección estable del combo buscable */
+.combo-estudio {
+    position: relative !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#buscadorEstudio {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 8px !important;
+}
+
+#comboListaEstudios {
+    display: none;
+    position: relative !important;
+    width: 100% !important;
+    max-height: 230px !important;
+    overflow-y: auto !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cfd8dc !important;
+    border-radius: 6px !important;
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12) !important;
+}
+
+#comboListaEstudios .combo-opcion {
+    padding: 10px !important;
+    cursor: pointer !important;
+    border-bottom: 1px solid #eef2f5 !important;
+    font-size: 14px !important;
+    background-color: #ffffff !important;
+}
+
+#comboListaEstudios .combo-opcion:hover {
+    background-color: #eaf3ff !important;
+}
+
+#comboListaEstudios .combo-opcion strong {
+    display: block !important;
+    color: #003366 !important;
+}
+
+#comboListaEstudios .combo-opcion span {
+    display: block !important;
+    color: #666666 !important;
+    font-size: 12px !important;
+    margin-top: 3px !important;
+}
+
+#comboListaEstudios .combo-sin-resultados {
+    padding: 10px !important;
+    color: #666666 !important;
+    background-color: #ffffff !important;
+}
+
+/* =========================================================
+   MULTIESTUDIO POR ÁREA + MODAL DE HORARIOS
+   ========================================================= */
+
+.texto-opcional {
+    color: #777;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+.estudios-seleccionados,
+.bloques-area-container {
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 48px;
+}
+
+.estudio-seleccionado-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 10px;
+    border-bottom: 1px solid #e6eef6;
+}
+
+.estudio-seleccionado-item:last-child {
+    border-bottom: none;
+}
+
+.estudio-seleccionado-info strong {
+    display: block;
+    color: #003366;
+    font-size: 14px;
+}
+
+.estudio-seleccionado-info span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.btn-quitar-estudio {
+    border: 1px solid #c0392b;
+    background-color: white;
+    color: #c0392b;
+    border-radius: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-quitar-estudio:hover {
+    background-color: #fdecea;
+}
+
+.bloque-area-card {
+    border: 1px solid #d9e6f2;
+    background-color: white;
+    border-left: 5px solid #0056b3;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.bloque-area-card h4 {
+    margin: 0 0 6px;
+    color: #003366;
+}
+
+.bloque-area-card p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.detalle-horarios-estudios {
+    margin-top: 8px;
+    padding-left: 15px;
+    font-size: 13px;
+    color: #444;
+}
+
+.detalle-horarios-estudios li {
+    margin-bottom: 4px;
+}
+
+.btn-elegir-horario {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    background-color: white;
+    color: #0056b3;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-elegir-horario:hover {
+    background-color: #eaf3ff;
+}
+
+.estado-horario-pendiente {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.estado-horario-listo {
+    color: #1e8449;
+    font-weight: bold;
+}
+
+.combo-estudio {
+    position: relative !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#buscadorEstudio {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 8px !important;
+}
+
+#comboListaEstudios {
+    display: none;
+    position: relative !important;
+    width: 100% !important;
+    max-height: 230px !important;
+    overflow-y: auto !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cfd8dc !important;
+    border-radius: 6px !important;
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12) !important;
+}
+
+#comboListaEstudios .combo-opcion {
+    padding: 10px !important;
+    cursor: pointer !important;
+    border-bottom: 1px solid #eef2f5 !important;
+    font-size: 14px !important;
+    background-color: #ffffff !important;
+}
+
+#comboListaEstudios .combo-opcion:hover {
+    background-color: #eaf3ff !important;
+}
+
+#comboListaEstudios .combo-opcion strong {
+    display: block !important;
+    color: #003366 !important;
+}
+
+#comboListaEstudios .combo-opcion span {
+    display: block !important;
+    color: #666666 !important;
+    font-size: 12px !important;
+    margin-top: 3px !important;
+}
+
+.modal-horarios {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-horarios.oculto {
+    display: none;
+}
+
+.modal-horarios-contenido {
+    width: min(850px, 92vw);
+    max-height: 88vh;
+    overflow: hidden;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-horarios-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.modal-horarios-header h3 {
+    margin: 0;
+    color: #003366;
+}
+
+.modal-horarios-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.btn-cerrar-modal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: #c0392b;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.filtros-periodo {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 22px;
+    border-bottom: 1px solid #d9e6f2;
+}
+
+.filtros-periodo button {
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filtros-periodo button.activo {
+    background-color: #0056b3;
+    color: white;
+}
+
+.modal-horarios-lista {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.modal-horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 8px;
+}
+
+.btn-horario-modal {
+    padding: 10px;
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-horario-modal:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-horario-modal.ocupado {
+    border-color: #999;
+    background-color: #d6d6d6;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.btn-horario-modal.paciente-ocupado {
+    border-color: #c0392b;
+    background-color: #fdecea;
+    color: #922b21;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .modal-horarios-contenido {
+        width: 96vw;
+        max-height: 90vh;
+    }
+
+    .modal-horarios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================================
+   OPTIMIZACIÓN VISUAL: MODAL ÚNICO DE ESTUDIOS Y HORARIOS
+   ========================================================= */
+
+.texto-opcional {
+    color: #777;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.btn-ancho-total {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+.resumen-estudios-horarios {
+    margin-top: 10px;
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.resumen-area-item {
+    border-bottom: 1px solid #e6eef6;
+    padding: 8px 0;
+}
+
+.resumen-area-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-area-item strong {
+    color: #003366;
+}
+
+.resumen-area-item ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+    font-size: 13px;
+}
+
+/* Modal general */
+.modal-agenda {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.38);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-agenda.oculto {
+    display: none;
+}
+
+.modal-agenda-contenido {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-agenda-xl {
+    width: min(1100px, 96vw);
+    max-height: 92vh;
+}
+
+.modal-agenda-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+    background-color: #f8fbff;
+}
+
+.modal-agenda-header h3 {
+    margin: 0;
+    color: #003366;
+}
+
+.modal-agenda-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.btn-cerrar-modal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: #c0392b;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-agenda-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.modal-dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+}
+
+.modal-columna {
+    min-width: 0;
+}
+
+.modal-columna h4 {
+    margin: 0 0 12px;
+    color: #003366;
+}
+
+.modal-agenda-footer {
+    padding: 14px 22px;
+    border-top: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background-color: #f8fbff;
+}
+
+/* Buscador dentro del modal */
+.combo-estudio-modal {
+    position: relative;
+}
+
+#buscadorEstudioModal {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.combo-lista-modal {
+    display: none;
+    width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    margin-top: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.combo-opcion-modal {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f5;
+    font-size: 14px;
+    background-color: white;
+}
+
+.combo-opcion-modal:hover {
+    background-color: #eaf3ff;
+}
+
+.combo-opcion-modal strong {
+    display: block;
+    color: #003366;
+}
+
+.combo-opcion-modal span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.combo-sin-resultados {
+    padding: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Estudios seleccionados */
+.bloque-modal {
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.bloque-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bloque-modal-header span {
+    background-color: #0056b3;
+    color: white;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estudios-seleccionados-modal {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.estudio-seleccionado-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 9px;
+    background-color: white;
+    border: 1px solid #e6eef6;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.estudio-seleccionado-info strong {
+    display: block;
+    color: #003366;
+    font-size: 14px;
+}
+
+.estudio-seleccionado-info span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.btn-quitar-estudio {
+    border: 1px solid #c0392b;
+    background-color: white;
+    color: #c0392b;
+    border-radius: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-quitar-estudio:hover {
+    background-color: #fdecea;
+}
+
+/* Bloques por área */
+.bloques-area-modal-container {
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.bloque-area-card {
+    border: 1px solid #d9e6f2;
+    background-color: white;
+    border-left: 5px solid #0056b3;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.bloque-area-card h4 {
+    margin: 0 0 6px;
+    color: #003366;
+}
+
+.bloque-area-card p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.detalle-horarios-estudios {
+    margin: 8px 0 0 18px;
+    padding: 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.detalle-horarios-estudios li {
+    margin-bottom: 4px;
+}
+
+.btn-elegir-horario {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    background-color: white;
+    color: #0056b3;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-elegir-horario:hover {
+    background-color: #eaf3ff;
+}
+
+.estado-horario-pendiente {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.estado-horario-listo {
+    color: #1e8449;
+    font-weight: bold;
+}
+
+/* Panel de horarios dentro del modal */
+.panel-horarios-area {
+    margin-top: 12px;
+    border: 1px solid #d9e6f2;
+    border-radius: 8px;
+    background-color: white;
+    overflow: hidden;
+}
+
+.panel-horarios-area.oculto {
+    display: none;
+}
+
+.panel-horarios-header {
+    padding: 12px;
+    background-color: #f8fbff;
+    border-bottom: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-horarios-header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.filtros-periodo {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-bottom: 1px solid #d9e6f2;
+}
+
+.filtros-periodo button {
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filtros-periodo button.activo {
+    background-color: #0056b3;
+    color: white;
+}
+
+.lista-horarios-area {
+    padding: 12px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.horarios-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 8px;
+}
+
+.btn-horario-modal {
+    padding: 9px;
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-horario-modal:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-horario-modal.ocupado {
+    border-color: #999;
+    background-color: #d6d6d6;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.btn-horario-modal.paciente-ocupado {
+    border-color: #c0392b;
+    background-color: #fdecea;
+    color: #922b21;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+    .modal-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-agenda-xl {
+        max-height: 96vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-agenda-xl {
+        width: 96vw;
+    }
+
+    .modal-agenda-body {
+        padding: 14px;
+    }
+
+    .horarios-modal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-agenda-footer {
+        flex-direction: column;
+    }
+
+    .modal-agenda-footer .btn-principal,
+    .modal-agenda-footer .btn-secundario {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   FLUJO RÁPIDO SECUENCIAL DE ESTUDIOS
+   ========================================================= */
+
+.texto-opcional {
+    color: #777;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.btn-ancho-total {
+    width: 100%;
+    text-align: center;
+}
+
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.resumen-estudios-horarios {
+    margin-top: 10px;
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.resumen-area-item {
+    border-bottom: 1px solid #e6eef6;
+    padding: 8px 0;
+}
+
+.resumen-area-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-area-item strong {
+    color: #003366;
+}
+
+.resumen-area-item ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+    font-size: 13px;
+}
+
+/* Modal base */
+.modal-agenda {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.38);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-agenda.oculto {
+    display: none;
+}
+
+.modal-agenda-contenido {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-flujo-rapido {
+    width: min(980px, 96vw);
+    max-height: 92vh;
+}
+
+.modal-agenda-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+    background-color: #f8fbff;
+}
+
+.modal-agenda-header h3 {
+    margin: 0;
+    color: #003366;
+}
+
+.modal-agenda-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.btn-cerrar-modal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: #c0392b;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-flujo-body {
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    overflow: hidden;
+}
+
+.flujo-columna {
+    min-width: 0;
+}
+
+.flujo-columna h4 {
+    margin: 0 0 10px;
+    color: #003366;
+}
+
+.modal-agenda-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #d9e6f2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background-color: #f8fbff;
+}
+
+/* Buscador */
+.combo-estudio-modal {
+    position: relative;
+}
+
+#buscadorEstudioModal {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.combo-lista-modal {
+    display: none;
+    width: 100%;
+    max-height: 165px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    margin-top: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.combo-opcion-modal {
+    padding: 9px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f5;
+    font-size: 14px;
+    background-color: white;
+}
+
+.combo-opcion-modal:hover {
+    background-color: #eaf3ff;
+}
+
+.combo-opcion-modal strong {
+    display: block;
+    color: #003366;
+}
+
+.combo-opcion-modal span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* Estudio actual */
+.panel-estudio-actual {
+    margin-top: 12px;
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.panel-estudio-actual.oculto,
+.panel-sugerencia.oculto,
+.panel-seleccion-horario.oculto {
+    display: none;
+}
+
+.panel-estudio-actual h4 {
+    margin-bottom: 5px;
+}
+
+.panel-estudio-actual p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.panel-sugerencia {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #fff8e1;
+    border: 1px solid #f1c40f;
+    border-radius: 8px;
+}
+
+.acciones-sugerencia {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Horarios */
+.panel-seleccion-horario {
+    margin-top: 10px;
+}
+
+.hora-rapida {
+    margin-bottom: 10px;
+}
+
+.hora-rapida label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filtros-periodo {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.filtros-periodo button {
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.filtros-periodo button.activo {
+    background-color: #0056b3;
+    color: white;
+}
+
+.lista-horarios-area {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.horarios-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 7px;
+}
+
+.btn-horario-modal {
+    padding: 8px;
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-horario-modal:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-horario-modal.ocupado {
+    border-color: #999;
+    background-color: #d6d6d6;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.btn-horario-modal.paciente-ocupado {
+    border-color: #c0392b;
+    background-color: #fdecea;
+    color: #922b21;
+    cursor: not-allowed;
+}
+
+/* Programación actual */
+.programacion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.programacion-header span {
+    background-color: #0056b3;
+    color: white;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.programacion-actual-modal {
+    border: 1px solid #d9e6f2;
+    background-color: #f8fbff;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.programacion-area {
+    background-color: white;
+    border: 1px solid #e6eef6;
+    border-left: 5px solid #0056b3;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.programacion-area h5 {
+    margin: 0 0 5px;
+    color: #003366;
+}
+
+.programacion-area p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.programacion-area ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+    font-size: 13px;
+}
+
+.programacion-area li {
+    margin-bottom: 4px;
+}
+
+.btn-mini {
+    margin-top: 8px;
+    padding: 6px 9px;
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.btn-mini:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-mini-danger {
+    border-color: #c0392b;
+    color: #c0392b;
+}
+
+.btn-mini-danger:hover {
+    background-color: #fdecea;
+}
+
+.estado-horario-pendiente {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.estado-horario-listo {
+    color: #1e8449;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .modal-flujo-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .modal-flujo-rapido {
+        max-height: 96vh;
+    }
+
+    .programacion-actual-modal {
+        max-height: 280px;
+    }
+}
+
+
+/* =========================================================
+   AJUSTE DE TAMAÑO DEL POPUP RÁPIDO
+   Ocupa más pantalla y reduce scroll interno
+   ========================================================= */
+
+.modal-flujo-rapido {
+    width: 98vw !important;
+    height: 94vh !important;
+    max-height: 94vh !important;
+}
+
+.modal-agenda-header {
+    padding: 12px 18px !important;
+}
+
+.modal-agenda-footer {
+    padding: 10px 18px !important;
+}
+
+.modal-flujo-body {
+    flex: 1 !important;
+    height: calc(94vh - 125px) !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    grid-template-columns: 0.9fr 1.3fr !important;
+    gap: 18px !important;
+}
+
+.flujo-busqueda,
+.flujo-resumen {
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.panel-estudio-actual {
+    max-height: calc(94vh - 245px) !important;
+    overflow: hidden !important;
+}
+
+.panel-seleccion-horario {
+    height: auto !important;
+}
+
+.lista-horarios-area {
+    max-height: calc(94vh - 390px) !important;
+    overflow-y: auto !important;
+}
+
+.horarios-modal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)) !important;
+    gap: 6px !important;
+}
+
+.btn-horario-modal {
+    padding: 7px !important;
+    font-size: 13px !important;
+}
+
+.programacion-actual-modal {
+    height: calc(94vh - 205px) !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+}
+
+.combo-lista-modal {
+    max-height: 210px !important;
+}
+
+.programacion-area {
+    padding: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.programacion-area ul {
+    margin-top: 6px !important;
+}
+
+.programacion-area li {
+    margin-bottom: 3px !important;
+}
+
+/* Para pantallas medianas */
+@media (max-width: 1100px) {
+    .modal-flujo-rapido {
+        width: 98vw !important;
+        height: 96vh !important;
+        max-height: 96vh !important;
+    }
+
+    .modal-flujo-body {
+        height: calc(96vh - 125px) !important;
+    }
+
+    .lista-horarios-area {
+        max-height: calc(96vh - 390px) !important;
+    }
+
+    .programacion-actual-modal {
+        height: calc(96vh - 205px) !important;
+    }
+}
+
+
+/* =========================================================
+   MODAL EDITAR CITA SEGÚN ROL / ORIGEN
+   ========================================================= */
+
+.modal-editar-cita {
+    width: min(580px, 94vw);
+    max-height: 92vh;
+}
+
+.modal-editar-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.modal-editar-body .form-group {
+    margin-bottom: 14px;
+}
+
+.modal-editar-body input,
+.modal-editar-body textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-editar-body input[readonly],
+.modal-editar-body textarea[readonly] {
+    background-color: #f1f3f5;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.texto-bloqueado {
+    color: #c0392b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.texto-permitido {
+    color: #1e8449;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.celda-observaciones {
+    max-width: 220px;
+    white-space: normal;
+    font-size: 13px;
+    color: #444;
+}
+
+
+/* =========================================================
+   OBSERVACIONES DENTRO DEL POPUP RÁPIDO
+   ========================================================= */
+
+.observaciones-modal-rapido {
+    padding: 0 20px 12px 20px;
+    background-color: #ffffff;
+}
+
+.observaciones-modal-rapido label {
+    display: block;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.observaciones-modal-rapido textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 68px;
+    max-height: 100px;
+    padding: 9px 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.observaciones-modal-rapido textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+/* =========================================================
+   CORRECCIÓN DE TEXTO LARGO EN TABLA DE CITAS
+   ========================================================= */
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-citas {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabla-citas th,
+.tabla-citas td {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    vertical-align: top;
+}
+
+.tabla-citas th:nth-child(1),
+.tabla-citas td:nth-child(1) {
+    width: 85px;
+}
+
+.tabla-citas th:nth-child(2),
+.tabla-citas td:nth-child(2) {
+    width: 120px;
+}
+
+.tabla-citas th:nth-child(3),
+.tabla-citas td:nth-child(3) {
+    width: 105px;
+}
+
+.tabla-citas th:nth-child(4),
+.tabla-citas td:nth-child(4) {
+    width: 250px;
+}
+
+.tabla-citas th:nth-child(5),
+.tabla-citas td:nth-child(5) {
+    width: 110px;
+}
+
+.tabla-citas th:nth-child(6),
+.tabla-citas td:nth-child(6) {
+    width: 230px;
+}
+
+.tabla-citas th:nth-child(7),
+.tabla-citas td:nth-child(7) {
+    width: 90px;
+}
+
+.tabla-citas th:nth-child(8),
+.tabla-citas td:nth-child(8) {
+    width: 80px;
+}
+
+.tabla-citas th:nth-child(9),
+.tabla-citas td:nth-child(9) {
+    width: 95px;
+}
+
+.tabla-citas th:nth-child(10),
+.tabla-citas td:nth-child(10) {
+    width: 150px;
+}
+
+.celda-observaciones {
+    max-width: 230px;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 1.35;
+}
+
+
+/* =========================================================
+   AJUSTE FINAL: TABLA SIN SCROLL HORIZONTAL
+   ========================================================= */
+
+.panel-agenda,
+.tabla-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden !important;
+}
+
+.tabla-citas {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+
+.tabla-citas th,
+.tabla-citas td {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    vertical-align: top;
+    padding: 8px 6px;
+    font-size: 13px;
+}
+
+/* Distribución proporcional de columnas */
+.tabla-citas th:nth-child(1),
+.tabla-citas td:nth-child(1) {
+    width: 7% !important;
+}
+
+.tabla-citas th:nth-child(2),
+.tabla-citas td:nth-child(2) {
+    width: 10% !important;
+}
+
+.tabla-citas th:nth-child(3),
+.tabla-citas td:nth-child(3) {
+    width: 9% !important;
+}
+
+.tabla-citas th:nth-child(4),
+.tabla-citas td:nth-child(4) {
+    width: 19% !important;
+}
+
+.tabla-citas th:nth-child(5),
+.tabla-citas td:nth-child(5) {
+    width: 8% !important;
+}
+
+.tabla-citas th:nth-child(6),
+.tabla-citas td:nth-child(6) {
+    width: 18% !important;
+}
+
+.tabla-citas th:nth-child(7),
+.tabla-citas td:nth-child(7) {
+    width: 8% !important;
+}
+
+.tabla-citas th:nth-child(8),
+.tabla-citas td:nth-child(8) {
+    width: 6% !important;
+    text-align: center;
+}
+
+.tabla-citas th:nth-child(9),
+.tabla-citas td:nth-child(9) {
+    width: 7% !important;
+    text-align: center;
+}
+
+.tabla-citas th:nth-child(10),
+.tabla-citas td:nth-child(10) {
+    width: 8% !important;
+}
+
+/* Observaciones largas */
+.celda-observaciones {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 1.35;
+}
+
+/* Botones dentro de acciones para que no ensanchen la tabla */
+.tabla-citas .btn-tabla,
+.tabla-citas .btn-tabla-danger {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 3px 0;
+    padding: 5px 4px;
+    font-size: 12px;
+    white-space: normal;
+}
+
+/* Botón WhatsApp más compacto */
+.tabla-citas .btn-whatsapp {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 5px 6px;
+    font-size: 12px;
+    white-space: normal;
+}
+
+/* En pantallas pequeñas, compactar todavía más */
+@media (max-width: 1100px) {
+    .tabla-citas th,
+    .tabla-citas td {
+        padding: 6px 4px;
+        font-size: 12px;
+    }
+
+    .tabla-citas .btn-tabla,
+    .tabla-citas .btn-tabla-danger,
+    .tabla-citas .btn-whatsapp {
+        font-size: 11px;
+        padding: 4px 3px;
+    }
+}
+
+
+/* =========================================================
+   PAGINADO DE CITAS AGENDADAS
+   ========================================================= */
+
+.paginacion-citas {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #d9e6f2;
+    border-radius: 8px;
+    background-color: #f8fbff;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.paginacion-info {
+    font-size: 13px;
+    color: #333;
+}
+
+.modo-auto,
+.modo-manual {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.modo-auto {
+    color: #1e8449;
+    background-color: #eafaf1;
+    border: 1px solid #abebc6;
+}
+
+.modo-manual {
+    color: #9a6a00;
+    background-color: #fff8e1;
+    border: 1px solid #f7dc6f;
+}
+
+.paginacion-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.paginacion-acciones button {
+    border: 1px solid #0056b3;
+    background-color: white;
+    color: #0056b3;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.paginacion-acciones button:hover:not(:disabled) {
+    background-color: #eaf3ff;
+}
+
+.paginacion-acciones button:disabled {
+    border-color: #c8c8c8;
+    color: #999;
+    cursor: not-allowed;
+    background-color: #f1f3f5;
+}
+
+.paginacion-acciones span {
+    font-size: 13px;
+    font-weight: bold;
+    color: #003366;
+}
+
+/* =========================================================
+   HORARIOS PASADOS PARA RECEPCIÓN
+   ========================================================= */
+
+.btn-horario-modal.pasado {
+    border-color: #999;
+    background-color: #eeeeee;
+    color: #888;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Mantener tabla compacta con paginado */
+.panel-agenda {
+    overflow: hidden;
+}
+
+.tabla-responsive {
+    overflow-x: hidden !important;
+}
+
+@media (max-width: 900px) {
+    .paginacion-citas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .paginacion-acciones {
+        justify-content: center;
+    }
+}
+
+
+.aviso-modo-consulta {
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background-color: #eef5ff;
+    border: 1px solid #cfe2ff;
+    color: #084298;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.solo-consulta {
+    display: inline-block;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background-color: #f1f3f5;
+    color: #6c757d;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-principal:disabled,
+.btn-secundario:disabled {
+    background-color: #d6d8db !important;
+    border-color: #c5c7c9 !important;
+    color: #777 !important;
+    cursor: not-allowed !important;
+}
+
+/* =========================================================
+   ESTUDIOS CON HORARIOS DENTRO DE TABLA DE CITAS
+   ========================================================= */
+
+.estudio-horario-tabla {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 8px;
+    margin-bottom: 6px;
+    border: 1px solid #d9e6f2;
+    border-left: 4px solid #0056b3;
+    border-radius: 7px;
+    background-color: #f8fbff;
+    line-height: 1.25;
+}
+
+.estudio-horario-tabla:last-child {
+    margin-bottom: 0;
+}
+
+.estudio-horario-tabla strong {
+    color: #003366;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.estudio-horario-tabla span {
+    display: inline-block;
+    width: fit-content;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background-color: #eaf3ff;
+    color: #0056b3;
+    border: 1px solid #cfe2ff;
+    font-size: 11.5px;
+    font-weight: bold;
+}
+
+/* Compactar un poco cuando haya varios estudios en la misma cita */
+.tabla-citas td:nth-child(4) {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+/* Mejor visualización en citas canceladas */
+.fila-cancelada .estudio-horario-tabla {
+    background-color: #fff5f3;
+    border-color: #f5c6cb;
+    border-left-color: #c0392b;
+}
+
+.fila-cancelada .estudio-horario-tabla strong {
+    color: #922b21;
+}
+
+.fila-cancelada .estudio-horario-tabla span {
+    background-color: #fdecea;
+    color: #922b21;
+    border-color: #f5c6cb;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .estudio-horario-tabla {
+        padding: 6px;
+        margin-bottom: 5px;
+    }
+
+    .estudio-horario-tabla strong {
+        font-size: 12px;
+    }
+
+    .estudio-horario-tabla span {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+}

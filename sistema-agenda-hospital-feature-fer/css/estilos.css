@@ -1,0 +1,138 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input,
+select,
+textarea,
+button {
+    box-sizing: border-box;
+}
+
+.mensaje {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.mensaje.error {
+    color: red;
+}
+
+.mensaje.correcto {
+    color: green;
+}
+
+/* =========================================================
+   ESTILOS GENERALES DEL SISTEMA
+   Encabezados, botones y estructura común
+   ========================================================= */
+
+.modulo-header {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.modulo-header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.modulo-header p {
+    margin: 6px 0 0 0;
+    color: #dcecff;
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-principal {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #0056b3;
+    background-color: #0056b3;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-principal:hover {
+    background-color: #003f88;
+}
+
+.btn-secundario {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #0056b3;
+    background-color: #ffffff;
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background-color: #eaf3ff;
+}
+
+.btn-salir {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #c0392b;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-salir:hover {
+    background-color: #a93226;
+}
+
+.panel-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 22px;
+}
+
+.texto-ayuda {
+    color: #5f6c72;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .modulo-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
